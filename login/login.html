@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Smart Monitoring System</title>
+  <link rel="stylesheet" href="../assets/css/login.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Left Side -->
+    <div class="left-side">
+      <h1>Welcome to Smart Monitoring System</h1>
+      <p>Track your child's safety with ease</p>
+      <img src="../assets/images/qr" alt="QR Code" class="qr-code"/>
+    </div>
+
+    <!-- Right Side -->
+    <div class="right-side">
+      <div class="form-container">
+        <h1>Login</h1>
+        <form action="login_process.php" method="POST">
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="password" name="password" placeholder="Password" required>
+          
+          <!-- Add this dropdown -->
+          <select name="login_type" required>
+            <option value="">-- Select Role --</option>
+            <option value="parent">Parent</option>
+            <option value="staff">Staff</option>
+            <option value="admin">Admin</option>
+          </select>
+        
+          <button type="submit">Login</button>
+        </form>
+
+        <div class="redirect-links">
+          <p>Don't have an account? <a href="../signup/signup.html">Sign Up</a></p>
+          <p><a href="forgot_password.php">Forgot Password?</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

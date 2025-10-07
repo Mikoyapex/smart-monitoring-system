@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Scanner</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html5-qrcode/minified/html5-qrcode.min.js"></script>
+</head>
+<body>
+    <h2>Scan QR Code or Upload an Image to Mark Attendance</h2>
+    
+    <!-- QR Scanner Container -->
+    <div id="qr-reader" style="width: 500px; margin: 0 auto;"></div>
+
+    <!-- Displaying the scanned student ID -->
+    <div id="scanned-id"></div>
+
+    <!-- Image Upload Section -->
+    <h3>Or Upload a QR Code Image:</h3>
+    <input type="file" id="upload-image" accept="image/*" />
+    <button onclick="processImage()">Upload Image</button>
+
+    <script>
+        // Initialize the QR Code scanner
+        const html5QrCode = new Html5Qrcode("qr-reader");
+
+        // Start the QR scanner with options
+        html5QrCode.start(
+            { facingMode: "environment" }, // Camera settings
+            {
+                fps: 10, // Frames per second
+                qrbox: 250 // Size of the scanning box
+            },
+            (decodedText, decodedResult) => {
+                // This will be called when a QR code is scanned
+                const student_id = decodedText; // The student ID from the QR code
+                const staff_id = 1; // Replace with the actual staff ID (from session)
+                const time_in = new Date().toISOString(); // Current time for check-in or check-out
+
+                // Fetch the student name from the database (AJAX request)
+                $.ajax({
+                    url: 'get_student_name.php', // PHP script to get student name by student_id
+                    type: 'POST',
+                    data: { student_id: student_id },
+                    success: function(response) {
+                        const student_name = response;
+
+                        // Show the scanned student ID and name
+                        document.getElementById('scanned-id').innerText = `Scanned Student ID: ${student_id}, Name: ${student_name}`;
+
+                        // Send data to the server to store attendance
+                        $.ajax({
+                            url: 'qr_scan.php',
+                            type: 'POST',
+                            data: {
+                                student_id: student_id,
+                                staff_id: staff_id,
+                                time_in: time_in,
+                                status: "checked-in", // Initially set as checked-in
+                                student_name: student_name // Include name in the attendance log
+                            },
+                            success: function(response) {
+                                alert(response); // Show success or error message
+                            },
+                            error: function(xhr, status, error) {
+                                console.error('Error:', error);
+                                alert('Error recording attendance.');
+                            }
+                        });
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error fetching student name:', error);
+                        alert('Error fetching student name.');
+                    }
+                });
+            },
+            (errorMessage) => {
+                console.log(errorMessage);
+            }
+        ).catch((error) => {
+            console.error(error);
+        });
+
+        // Stop the QR scanner when leaving the page or when needed
+        window.onbeforeunload = function() {
+            html5QrCode.stop().then((ignore) => {
+                // QR scanner stopped
+            }).catch((error) => {
+                console.error('Error stopping QR scanner:', error);
+            });
+        };
+
+        // Process the uploaded image
+        function processImage() {
+            const fileInput = document.getElementById("upload-image");
+            const file = fileInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const image = new Image();
+                    image.onload = function() {
+                        // Initialize a new QR Code scanner for the image
+                        const html5QrCodeImage = new Html5Qrcode("qr-reader");
+
+                        html5QrCodeImage.scanFile(file).then((decodedText) => {
+                            const student_id = decodedText; // The student ID from the QR code
+                            const staff_id = 1; // Replace with the actual staff ID
+                            const time_in = new Date().toISOString(); // Current time for check-in or check-out
+
+                            // Fetch the student name from the database (AJAX request)
+                            $.ajax({
+                                url: 'get_student_name.php', // PHP script to get student name by student_id
+                                type: 'POST',
+                                data: { student_id: student_id },
+                                success: function(response) {
+                                    const student_name = response;
+
+                                    // Show the scanned student ID and name
+                                    document.getElementById('scanned-id').innerText = `Scanned Student ID: ${student_id}, Name: ${student_name}`;
+
+                                    // Send data to the server to store attendance
+                                    $.ajax({
+                                        url: 'qr_scan.php',
+                                        type: 'POST',
+                                        data: {
+                                            student_id: student_id,
+                                            staff_id: staff_id,
+                                            time_in: time_in,
+                                            status: "checked-in", // Initially set as checked-in
+                                            student_name: student_name // Include name in the attendance log
+                                        },
+                                        success: function(response) {
+                                            alert(response); // Show success or error message
+                                        },
+                                        error: function(xhr, status, error) {
+                                            console.error('Error:', error);
+                                            alert('Error recording attendance.');
+                                        }
+                                    });
+                                },
+                                error: function(xhr, status, error) {
+                                    console.error('Error fetching student name:', error);
+                                    alert('Error fetching student name.');
+                                }
+                            });
+                        }).catch((error) => {
+                            console.error('QR code decoding error:', error);
+                            alert('Failed to decode QR code from image.');
+                        });
+                    };
+                    image.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>

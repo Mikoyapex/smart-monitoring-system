@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Input Attendance</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+    <h2>Manual Input Attendance</h2>
+
+    <!-- Manual Input Section -->
+    <div>
+        <h3>Enter Student ID Manually:</h3>
+        <input type="text" id="manual-student-id" placeholder="Enter Student ID" required>
+        <button onclick="manualInputSubmit()">Submit</button>
+    </div>
+
+    <div id="response-message"></div>
+
+    <script>
+        // Manual Input Submit function
+        function manualInputSubmit() {
+            const student_id = document.getElementById('manual-student-id').value;
+            if (!student_id) {
+                alert("Please enter a student ID.");
+                return;
+            }
+
+            // Get current time for check-in or check-out
+            const time_in = new Date().toISOString();
+            const staff_id = 1; // Replace with actual staff ID (from session or other method)
+
+            // Send data to the server (same as the QR code process)
+            $.ajax({
+                url: 'qr_scan.php',
+                type: 'POST',
+                data: {
+                    student_id: student_id,
+                    staff_id: staff_id,
+                    time_in: time_in,
+                    status: "checked-in" // Initially setting it as checked-in
+                },
+                success: function(response) {
+                    // Display response from the server
+                    document.getElementById('response-message').innerText = response;
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error:', error);
+                    alert('Error recording attendance.');
+                }
+            });
+        }
+        
+    </script>
+</body>
+</html>

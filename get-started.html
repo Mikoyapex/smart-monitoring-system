@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Started</title>
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <link rel="stylesheet" href="../assets/css/get-started.css">
+  <style>
+    /* General layout for the entire page */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #222; /* Dark background */
+      color: #E0E0E0; /* Light gray text for readability */
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Container for the whole page */
+    .get-started-container {
+      display: flex;
+      justify-content: center; /* Center the content horizontally */
+      align-items: center; /* Center vertically */
+      height: 100vh;
+      padding: 0 20px; /* Add a bit of padding to the sides */
+      box-sizing: border-box;
+    }
+
+    /* Left side content */
+    .left-side {
+  flex: 1;
+  padding: 20px;
+  max-width: 400px; /* Limit the left side width to not take too much space */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+  align-items: center; /* Center content horizontally */
+  height: 100%; /* Ensure the container takes full height to center properly */
+}
+
+.left-side h1 {
+  color: #00B8D4; /* Neon Green */
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center; /* Centers the text */
+  margin-left: auto; /* Centers the element horizontally */
+  margin-right: auto; /* Centers the element horizontally */
+}
+
+
+    .left-side .catchy-words {
+      color: #E0E0E0;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .left-side .qr-code {
+      width: 80%;
+      max-width: 300px; /* Make the QR code smaller and centered */
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Right side content */
+    .right-side {
+      width: 100%;
+      max-width: 450px; /* Set a max width for the right side */
+      background-color: #333; /* Dark background for the right-side container */
+      padding: 25px;
+      border-radius: 8px;
+      box-sizing: border-box;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5); /* Add shadow for depth */
+      text-align: center; /* Center align text inside the right side */
+    }
+
+    .right-side h2 {
+      color: #00B8D4; /* Neon Green */
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .right-side p {
+      color: #B0B0B0; /* Light gray text */
+      font-size: 16px;
+      margin-bottom: 20px;
+      line-height: 1.6; /* Better readability */
+    }
+
+    /* Button styles */
+    button {
+      background-color: #00B8D4; /* Neon Green */
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px; /* Add space between buttons */
+    }
+
+    button:hover {
+      background-color: #00A0B0; /* Slightly darker shade for hover effect */
+    }
+
+    /* Section links and toggles */
+    .links {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center; /* Center buttons horizontally */
+      gap: 15px; /* Add space between buttons */
+    }
+
+    .links button {
+      color: #00B8D4;
+      font-size: 14px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .links button:hover {
+      text-decoration: underline;
+    }
+
+    /* Section visibility */
+    .section {
+      display: none; /* Hidden by default */
+      margin-top: 15px;
+      background-color: #444;
+      padding: 15px;
+      border-radius: 5px;
+    }
+
+    .section.active {
+      display: block; /* Display section when active */
+    }
+
+    h3 {
+      color: #00B8D4; /* Neon Green for subheadings */
+    }
+  </style>
+</head>
+<body>
+  <div class="get-started-container">
+    <div class="left-side">
+      <h1>Welcome to Smart Monitoring System</h1>
+      <p class="catchy-words">Track your child's safety with ease</p>
+      <img src="assets/images/qr" alt="QR Code" class="qr-code"/>
+    </div>
+    
+    <div class="right-side">
+      <h2>Get Started</h2>
+      <p>Discover how our system works and get started in just a few clicks!</p>
+      
+      <button onclick="window.location.href='signup/signup.html'">Sign Up</button>
+      <button onclick="window.location.href='login/login.html'">Login</button>
+
+      <div class="links">
+        <button onclick="toggleSection('about-us')">About Us</button>
+        <button onclick="toggleSection('contact-us')">Contact Us</button>
+        <button onclick="toggleSection('how-it-works')">How It Works</button>
+      </div>
+
+      <!-- Hidden sections -->
+      <div id="about-us" class="section">
+        <h3>About Us</h3>
+        <p>We are committed to ensuring the safety of your children using cutting-edge technology.</p>
+      </div>
+
+      <div id="contact-us" class="section">
+        <h3>Contact Us</h3>
+        <p>For more information, feel free to reach out to us at info@smartmonitoring.com.</p>
+      </div>
+
+      <div id="how-it-works" class="section">
+        <h3>How It Works</h3>
+        <p>Our system works by scanning QR codes when your child enters the school. Real-time notifications will be sent to parents and staff.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle the visibility of the sections
+    function toggleSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (section.classList.contains('active')) {
+        section.classList.remove('active');
+      } else {
+        section.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
